@@ -1,5 +1,6 @@
 package com.habitapp;
 
+// Set Java Swing
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -23,6 +24,7 @@ public class Calendar extends JFrame {
     private static final Color TEXT_LIGHT = new Color(205, 214, 244);
     private static final Color TEXT_DARK = new Color(30, 30, 46);
 
+    // Set Time and Date
     private YearMonth currentMonth;
     private LocalDate selectedDate;
 
