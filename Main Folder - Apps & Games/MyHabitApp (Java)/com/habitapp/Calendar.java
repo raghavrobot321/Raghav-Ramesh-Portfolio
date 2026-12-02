@@ -1,3 +1,6 @@
+// Raghav Ramesh
+// Calendar App as a tool for managing habits and tasks. Built with Java Swing for a desktop application experience.
+
 package com.habitapp;
 
 // Imports
