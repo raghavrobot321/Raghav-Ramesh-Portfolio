@@ -16,11 +16,11 @@ import java.util.Map;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
-// Connect Calendar to JFrame for 
+// Connect Calendar to JFrame
 public class Calendar extends JFrame 
 {
 
-    // Colors for a dark theme
+    // Colors setting a dark theme
     private static final Color BG_DARK = new Color(30, 30, 46);
     private static final Color PANEL_BG = new Color(40, 42, 58);
     private static final Color ACCENT = new Color(137, 180, 250);
@@ -150,6 +150,7 @@ public class Calendar extends JFrame
         inputPanel.add(taskInput, BorderLayout.CENTER);
         inputPanel.add(addButton, BorderLayout.EAST);
 
+        // Add all components to the task panel
         panel.add(selectedDateLabel, BorderLayout.NORTH);
         panel.add(scrollPane, BorderLayout.CENTER);
         panel.add(inputPanel, BorderLayout.SOUTH);
@@ -161,9 +162,11 @@ public class Calendar extends JFrame
     {
         calendarGrid.removeAll();
 
+        // Update month label
         String monthName = currentMonth.getMonth().getDisplayName(TextStyle.FULL, Locale.getDefault());
         monthLabel.setText(monthName + " " + currentMonth.getYear());
 
+        // Days of the week setup
         String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
 
         for (String day : days) 
@@ -268,6 +271,7 @@ public class Calendar extends JFrame
                     refreshTaskList();
                 });
 
+                // Make delete button style for each task
                 JButton deleteButton = new JButton("✕");
                 deleteButton.setBackground(BG_DARK);
                 deleteButton.setForeground(new Color(243, 139, 168));
@@ -275,6 +279,7 @@ public class Calendar extends JFrame
                 deleteButton.setFocusPainted(false);
                 deleteButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
+                // Remove specific task when delete button clicked
                 deleteButton.addActionListener(e -> 
                 {
                     tasks.remove(task);
