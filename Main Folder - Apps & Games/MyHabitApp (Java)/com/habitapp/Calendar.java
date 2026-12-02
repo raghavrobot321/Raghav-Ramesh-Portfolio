@@ -203,6 +203,7 @@ public class Calendar extends JFrame
             LocalDate date = currentMonth.atDay(day);
             List<TaskItem> dayTasks = tasksByDate.getOrDefault(date, List.of());
 
+            // Dot indicator for days with tasks
             String label = dayTasks.isEmpty() ? String.valueOf(day) : day + " •";
             JButton dayButton = new JButton(label);
 
