@@ -20,8 +20,22 @@ import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.*;
 
+import javax.swing.text.html.ListView;
+
 public class Calendar extends Application
 {
+    // Set the current year and month to the present date
+    private YearMonth currentYearMonth = YearMonth.now();
+    private LocalDate selectedDate = LocalDate.now();
+    
+    // Stores tasks and habits mapped to specific dates
+    private final Map<LocalDate, List<String>> taskDatabase = new HashMap<>();
+
+    private GridPane calendarGrid;
+    private Label monthYearTitle;
+    private ListView<String> taskListView;
+    private TextField taskInputField;
+
     @Override
     public void start(Stage primaryStage)
     {
