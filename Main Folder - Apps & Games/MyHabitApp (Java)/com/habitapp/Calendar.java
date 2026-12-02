@@ -332,12 +332,17 @@ public class Calendar extends JFrame
     // Make buttons styled for the dark theme
     private JButton createStyledButton(String text) 
     {
+        // Create button
         JButton button = new JButton(text);
+
+        // Style attributes
         button.setBackground(ACCENT);
         button.setForeground(TEXT_DARK);
         button.setFont(new Font("Segoe UI", Font.BOLD, 14));
         button.setFocusPainted(false);
         button.setBorderPainted(false);
+
+        // Cursor shown when above button
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         return button;
@@ -358,6 +363,7 @@ public class Calendar extends JFrame
     // Start up calendar app
     public static void main(String[] args) 
     {
+        // Ensure the UI is created on the Event Dispatch Thread for thread safety
         SwingUtilities.invokeLater(() -> 
         {
             Calendar app = new Calendar();
