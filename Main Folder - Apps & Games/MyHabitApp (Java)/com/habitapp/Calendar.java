@@ -19,7 +19,6 @@ import javax.swing.border.EmptyBorder;
 // Connect Calendar to JFrame
 public class Calendar extends JFrame 
 {
-
     // Colors setting a dark theme
     private static final Color BG_DARK = new Color(30, 30, 46);
     private static final Color PANEL_BG = new Color(40, 42, 58);
@@ -172,6 +171,7 @@ public class Calendar extends JFrame
         // Days of the week setup
         String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
 
+        // Go through days of the week to make labels and add into grid
         for (String day : days) 
         {
             JLabel label = new JLabel(day, SwingConstants.CENTER);
