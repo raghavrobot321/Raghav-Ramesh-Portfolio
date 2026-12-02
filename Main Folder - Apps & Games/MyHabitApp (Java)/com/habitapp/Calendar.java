@@ -1,8 +1,6 @@
 package com.habitapp;
 
 // Set Java Swing
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -12,10 +10,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
 public class Calendar extends JFrame {
 
-    // Colors for a clean dark theme
+    // Colors for a dark theme
     private static final Color BG_DARK = new Color(30, 30, 46);
     private static final Color PANEL_BG = new Color(40, 42, 58);
     private static final Color ACCENT = new Color(137, 180, 250);
@@ -67,6 +67,7 @@ public class Calendar extends JFrame {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(PANEL_BG);
 
+        // Month navigation butotns
         JButton prevBtn = createStyledButton("<");
         prevBtn.addActionListener(e -> {
             currentMonth = currentMonth.minusMonths(1);
@@ -79,10 +80,12 @@ public class Calendar extends JFrame {
             refreshCalendar();
         });
 
+        // Month Label
         monthLabel = new JLabel("", SwingConstants.CENTER);
         monthLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
         monthLabel.setForeground(TEXT_LIGHT);
 
+        // Add buttons and label to header
         header.add(prevBtn, BorderLayout.WEST);
         header.add(monthLabel, BorderLayout.CENTER);
         header.add(nextBtn, BorderLayout.EAST);
@@ -91,11 +94,13 @@ public class Calendar extends JFrame {
         calendarGrid = new JPanel(new GridLayout(0, 7, 6, 6));
         calendarGrid.setBackground(PANEL_BG);
 
+        // Add header and grid to the main container
         container.add(header, BorderLayout.NORTH);
         container.add(calendarGrid, BorderLayout.CENTER);
         return container;
     }
 
+    // Make task Panel on the right side
     private JPanel createTaskPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setPreferredSize(new Dimension(300, 0));
@@ -152,14 +157,18 @@ public class Calendar extends JFrame {
         LocalDate firstOfMonth = currentMonth.atDay(1);
         int dayOfWeekOffset = firstOfMonth.getDayOfWeek().getValue() % 7;
 
-        for (int i = 0; i < dayOfWeekOffset; i++) {
+        // For loop to fill in calendar grid with empty labels for days before the first of the month
+        for (int i = 0; i < dayOfWeekOffset; i++) 
+        {
             calendarGrid.add(new JLabel(""));
         }
 
+        // Add buttons for each day of the month
         int daysInMonth = currentMonth.lengthOfMonth();
         LocalDate today = LocalDate.now();
 
-        for (int day = 1; day <= daysInMonth; day++) {
+        for (int day = 1; day <= daysInMonth; day++) 
+        {
             LocalDate date = currentMonth.atDay(day);
             List<TaskItem> dayTasks = tasksByDate.getOrDefault(date, List.of());
 
