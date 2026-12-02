@@ -68,7 +68,9 @@ public class Calendar extends JFrame
         refreshTaskList();
     }
 
-    private JPanel createCalendarPanel() {
+    private JPanel createCalendarPanel() 
+    {
+        // Main container for the calendar
         JPanel container = new JPanel(new BorderLayout(10, 10));
         container.setBackground(PANEL_BG);
         container.setBorder(new EmptyBorder(15, 15, 15, 15));
