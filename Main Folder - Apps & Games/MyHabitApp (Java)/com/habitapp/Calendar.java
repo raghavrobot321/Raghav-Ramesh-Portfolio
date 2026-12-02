@@ -1,274 +1,283 @@
 package com.habitapp;
 
-// Raghav Ramesh
-// Calendar for Improvement App
-
-// Java FX
-import javafx.application.Application;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
-
-// Time
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
-import javax.swing.text.html.ListView;
+public class Calendar extends JFrame {
 
-public class Calendar extends Application
-{
-    // Set the current year and month to the present date
-    private YearMonth currentYearMonth = YearMonth.now();
-    private LocalDate selectedDate = LocalDate.now();
-    
-    // Stores tasks and habits mapped to specific dates
-    private final Map<LocalDate, List<String>> taskDatabase = new HashMap<>();
+    // Colors for a clean dark theme
+    private static final Color BG_DARK = new Color(30, 30, 46);
+    private static final Color PANEL_BG = new Color(40, 42, 58);
+    private static final Color ACCENT = new Color(137, 180, 250);
+    private static final Color TODAY_BG = new Color(88, 91, 112);
+    private static final Color SELECTED_BG = new Color(116, 199, 236);
+    private static final Color TEXT_LIGHT = new Color(205, 214, 244);
+    private static final Color TEXT_DARK = new Color(30, 30, 46);
 
-    private GridPane calendarGrid;
-    private Label monthYearTitle;
-    private ListView<String> taskListView;
-    private TextField taskInputField;
+    private YearMonth currentMonth;
+    private LocalDate selectedDate;
 
-    @Override
-    public void start(Stage primaryStage)
-    {
-        primaryStage.setTitle("Self-Improvement Habit Tracker");
+    private JLabel monthLabel;
+    private JPanel calendarGrid;
+    private JLabel selectedDateLabel;
+    private JPanel taskListPanel;
+    private JTextField taskInput;
 
-        // Main BorderPane layout with clean padding and soft background
-        BorderPane rootLayout = new BorderPane();
-        rootLayout.setPadding(new Insets(15));
-        rootLayout.setStyle("-fx-background-color: #f4f6f9;");
+    // Stores tasks/habits per date
+    private final Map<LocalDate, List<TaskItem>> tasksByDate = new HashMap<>();
 
-        // --- TOP: TITLE & MONTH NAVIGATION BAR ---
-        VBox topContainer = new VBox(10);
-        topContainer.setAlignment(Pos.CENTER);
+    public Calendar() {
+        currentMonth = YearMonth.now();
+        selectedDate = LocalDate.now();
 
-        Label titleLabel = new Label("My Habit & Wellness Tracker");
-        titleLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
+        setTitle("Habit & Task Calendar");
+        setSize(900, 600);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        getContentPane().setBackground(BG_DARK);
+        setLayout(new BorderLayout(15, 15));
 
-        HBox navBar = new HBox(15);
-        navBar.setAlignment(Pos.CENTER);
+        // Add padding around the whole window
+        ((JPanel) getContentPane()).setBorder(new EmptyBorder(15, 15, 15, 15));
 
-        Button prevButton = new Button("❮ Prev");
-        monthYearTitle = new Label();
-        monthYearTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34495e;");
-        Button nextButton = new Button("Next ❯");
+        add(createCalendarPanel(), BorderLayout.CENTER);
+        add(createTaskPanel(), BorderLayout.EAST);
 
-        styleButton(prevButton);
-        styleButton(nextButton);
-
-        prevButton.setOnAction(e -> {
-            currentYearMonth = currentYearMonth.minusMonths(1);
-            updateCalendarGrid();
-        });
-
-        nextButton.setOnAction(e -> {
-            currentYearMonth = currentYearMonth.plusMonths(1);
-            updateCalendarGrid();
-        });
-
-        navBar.getChildren().addAll(prevButton, monthYearTitle, nextButton);
-        topContainer.getChildren().addAll(titleLabel, navBar);
-        rootLayout.setTop(topContainer);
-
-        // --- LEFT: SIDEBAR (HABITS & CUSTOM TASKS) ---
-        VBox sidebar = new VBox(12);
-        sidebar.setPrefWidth(250);
-        sidebar.setStyle("-fx-background-color: #ffffff; -fx-padding: 15px; -fx-background-radius: 8; -fx-border-color: #dcdde1; -fx-border-radius: 8;");
-        
-        Label sidebarHeader = new Label("Daily Habits:");
-        sidebarHeader.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;");
-
-        // Your original default habit buttons
-        Button waterBtn = new Button("Drink Water!");
-        Button meditateBtn = new Button("Meditate 10 mins.");
-        Button readBtn = new Button("Read 5 pages of your favorite book!");
-        
-        styleHabitButton(waterBtn);
-        styleHabitButton(meditateBtn);
-        styleHabitButton(readBtn);
-
-        waterBtn.setOnAction(e -> addDefaultTask("Drink Water!"));
-        meditateBtn.setOnAction(e -> addDefaultTask("Meditate 10 mins."));
-        readBtn.setOnAction(e -> addDefaultTask("Read 5 pages of your favorite book!"));
-
-        Separator separator = new Separator();
-
-        // Custom task section
-        Label customLabel = new Label("Add Custom Task:");
-        customLabel.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;");
-        
-        taskInputField = new TextField();
-        taskInputField.setPromptText("Type custom task...");
-        
-        Button addTaskButton = new Button("Add to Selected Date");
-        styleButton(addTaskButton);
-        addTaskButton.setMaxWidth(Double.MAX_VALUE);
-
-        addTaskButton.setOnAction(e -> {
-            String text = taskInputField.getText().trim();
-            if (!text.isEmpty()) 
-            {
-                taskDatabase.computeIfAbsent(selectedDate, k -> new ArrayList<>()).add(text);
-                taskInputField.clear();
-                refreshTaskList();
-                updateCalendarGrid(); // Refresh to show task indicator dot
-            }
-        });
-
-        Label listHeader = new Label("Tasks for Selected Date:");
-        listHeader.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;");
-
-        taskListView = new ListView<>();
-        taskListView.setStyle("-fx-background-radius: 6; -fx-border-color: #dfe4ea; -fx-border-radius: 6;");
-
-        sidebar.getChildren().addAll(
-                sidebarHeader, 
-                waterBtn, 
-                meditateBtn, 
-                readBtn, 
-                separator, 
-                customLabel, 
-                taskInputField, 
-                addTaskButton, 
-                listHeader, 
-                taskListView
-        );
-        rootLayout.setLeft(sidebar);
-        BorderPane.setMargin(sidebar, new Insets(15, 15, 0, 0));
-
-        // --- CENTER: CALENDAR GRID ---
-        calendarGrid = new GridPane();
-        calendarGrid.setHgap(6);
-        calendarGrid.setVgap(6);
-        calendarGrid.setAlignment(Pos.CENTER);
-        updateCalendarGrid();
-
-        StackPane calendarContainer = new StackPane(calendarGrid);
-        calendarContainer.setStyle("-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-border-color: #dcdde1; -fx-border-radius: 8;");
-        rootLayout.setCenter(calendarContainer);
-        BorderPane.setMargin(calendarContainer, new Insets(15, 0, 0, 0));
-
-        // Create the window to be displayed
-        Scene scene = new Scene(rootLayout, 920, 560);
-        primaryStage.setScene(scene);
-        primaryStage.show();
-
+        refreshCalendar();
         refreshTaskList();
     }
 
-    private void addDefaultTask(String task) {
-        taskDatabase.computeIfAbsent(selectedDate, k -> new ArrayList<>()).add(task);
-        refreshTaskList();
-        updateCalendarGrid();
+    private JPanel createCalendarPanel() {
+        JPanel container = new JPanel(new BorderLayout(10, 10));
+        container.setBackground(PANEL_BG);
+        container.setBorder(new EmptyBorder(15, 15, 15, 15));
+
+        // Top Navigation Bar
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(PANEL_BG);
+
+        JButton prevBtn = createStyledButton("<");
+        prevBtn.addActionListener(e -> {
+            currentMonth = currentMonth.minusMonths(1);
+            refreshCalendar();
+        });
+
+        JButton nextBtn = createStyledButton(">");
+        nextBtn.addActionListener(e -> {
+            currentMonth = currentMonth.plusMonths(1);
+            refreshCalendar();
+        });
+
+        monthLabel = new JLabel("", SwingConstants.CENTER);
+        monthLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        monthLabel.setForeground(TEXT_LIGHT);
+
+        header.add(prevBtn, BorderLayout.WEST);
+        header.add(monthLabel, BorderLayout.CENTER);
+        header.add(nextBtn, BorderLayout.EAST);
+
+        // Grid for Days of Week + Dates
+        calendarGrid = new JPanel(new GridLayout(0, 7, 6, 6));
+        calendarGrid.setBackground(PANEL_BG);
+
+        container.add(header, BorderLayout.NORTH);
+        container.add(calendarGrid, BorderLayout.CENTER);
+        return container;
     }
 
-    // --- CALENDAR GENERATION LOGIC ---
-    private void updateCalendarGrid()
-    {
-        calendarGrid.getChildren().clear();
-        monthYearTitle.setText(currentYearMonth.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH) + " " + currentYearMonth.getYear());
+    private JPanel createTaskPanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setPreferredSize(new Dimension(300, 0));
+        panel.setBackground(PANEL_BG);
+        panel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
-        // Day of week headers
-        String[] daysOfWeek = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
-        for (int i = 0; i < 7; i++) {
-            Label dayLabel = new Label(daysOfWeek[i]);
-            dayLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #7f8c8d; -fx-font-size: 12px;");
-            calendarGrid.add(dayLabel, i, 0);
-            GridPane.setHalignment(dayLabel, javafx.geometry.HPos.CENTER);
+        selectedDateLabel = new JLabel("", SwingConstants.LEFT);
+        selectedDateLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        selectedDateLabel.setForeground(ACCENT);
+
+        taskListPanel = new JPanel();
+        taskListPanel.setLayout(new BoxLayout(taskListPanel, BoxLayout.Y_AXIS));
+        taskListPanel.setBackground(PANEL_BG);
+
+        JScrollPane scrollPane = new JScrollPane(taskListPanel);
+        scrollPane.setBorder(null);
+        scrollPane.getViewport().setBackground(PANEL_BG);
+
+        // Input area at the bottom
+        JPanel inputPanel = new JPanel(new BorderLayout(5, 5));
+        inputPanel.setBackground(PANEL_BG);
+
+        taskInput = new JTextField();
+        taskInput.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        taskInput.addActionListener(e -> addTask());
+
+        JButton addBtn = createStyledButton("Add");
+        addBtn.addActionListener(e -> addTask());
+
+        inputPanel.add(taskInput, BorderLayout.CENTER);
+        inputPanel.add(addBtn, BorderLayout.EAST);
+
+        panel.add(selectedDateLabel, BorderLayout.NORTH);
+        panel.add(scrollPane, BorderLayout.CENTER);
+        panel.add(inputPanel, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    private void refreshCalendar() {
+        calendarGrid.removeAll();
+
+        String monthName = currentMonth.getMonth().getDisplayName(TextStyle.FULL, Locale.getDefault());
+        monthLabel.setText(monthName + " " + currentMonth.getYear());
+
+        String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+        for (String day : days) {
+            JLabel lbl = new JLabel(day, SwingConstants.CENTER);
+            lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            lbl.setForeground(ACCENT);
+            calendarGrid.add(lbl);
         }
 
-        LocalDate firstOfMonth = currentYearMonth.atDay(1);
-        int dayOfWeekValue = firstOfMonth.getDayOfWeek().getValue() % 7; // Sunday = 0
-        int daysInMonth = currentYearMonth.lengthOfMonth();
+        LocalDate firstOfMonth = currentMonth.atDay(1);
+        int dayOfWeekOffset = firstOfMonth.getDayOfWeek().getValue() % 7;
 
-        int row = 1;
-        int col = dayOfWeekValue;
+        for (int i = 0; i < dayOfWeekOffset; i++) {
+            calendarGrid.add(new JLabel(""));
+        }
+
+        int daysInMonth = currentMonth.lengthOfMonth();
+        LocalDate today = LocalDate.now();
 
         for (int day = 1; day <= daysInMonth; day++) {
-            LocalDate date = currentYearMonth.atDay(day);
-            StackPane cell = createDayCell(date);
+            LocalDate date = currentMonth.atDay(day);
+            List<TaskItem> dayTasks = tasksByDate.getOrDefault(date, List.of());
 
-            calendarGrid.add(cell, col, row);
+            String label = dayTasks.isEmpty() ? String.valueOf(day) : day + " •";
+            JButton dayBtn = new JButton(label);
+            dayBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            dayBtn.setFocusPainted(false);
+            dayBtn.setBorderPainted(false);
+            dayBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-            col++;
-            if (col > 6) {
-                col = 0;
-                row++;
+            if (date.equals(selectedDate)) {
+                dayBtn.setBackground(SELECTED_BG);
+                dayBtn.setForeground(TEXT_DARK);
+            } else if (date.equals(today)) {
+                dayBtn.setBackground(TODAY_BG);
+                dayBtn.setForeground(TEXT_LIGHT);
+            } else {
+                dayBtn.setBackground(BG_DARK);
+                dayBtn.setForeground(TEXT_LIGHT);
             }
-        }
-    }
 
-    // --- CREATE INDIVIDUAL DAY CELLS ---
-    private StackPane createDayCell(LocalDate date) {
-        StackPane cell = new StackPane();
-        cell.setPrefSize(75, 65);
-        
-        boolean isSelected = date.equals(selectedDate);
-        boolean isToday = date.equals(LocalDate.now());
+            dayBtn.addActionListener(e -> {
+                selectedDate = date;
+                refreshCalendar();
+                refreshTaskList();
+            });
 
-        String bgColor = "#ffffff";
-        if (isSelected) {
-            bgColor = "#3498db"; // Highlight selected day in blue
-        } else if (isToday) {
-            bgColor = "#ecf0f1"; // Highlight today's date in light grey
+            calendarGrid.add(dayBtn);
         }
 
-        cell.setStyle("-fx-background-color: " + bgColor + "; -fx-background-radius: 6; -fx-border-color: #dfe4ea; -fx-border-radius: 6; -fx-cursor: hand;");
-
-        Label dayNumber = new Label(String.valueOf(date.getDayOfMonth()));
-        dayNumber.setStyle("-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: " + (isSelected ? "white;" : "#2c3e50;"));
-
-        // Add a red indicator dot if tasks exist on this date
-        if (taskDatabase.containsKey(date) && !taskDatabase.get(date).isEmpty()) {
-            Region dot = new Region();
-            dot.setMaxSize(5, 5);
-            dot.setStyle("-fx-background-color: " + (isSelected ? "white" : "#e74c3c") + "; -fx-background-radius: 3;");
-            StackPane.setAlignment(dot, Pos.BOTTOM_CENTER);
-            StackPane.setMargin(dot, new Insets(0, 0, 6, 0));
-            cell.getChildren().add(dot);
-        }
-
-        cell.getChildren().add(dayNumber);
-
-        // Click handler to select date and display its tasks
-        cell.setOnMouseClicked(e -> {
-            selectedDate = date;
-            updateCalendarGrid();
-            refreshTaskList();
-        });
-
-        return cell;
+        calendarGrid.revalidate();
+        calendarGrid.repaint();
     }
 
     private void refreshTaskList() {
-        taskListView.getItems().clear();
-        List<String> tasks = taskDatabase.get(selectedDate);
-        if (tasks != null) {
-            taskListView.getItems().addAll(tasks);
+        selectedDateLabel.setText("Tasks: " + selectedDate.toString());
+        taskListPanel.removeAll();
+
+        List<TaskItem> tasks = tasksByDate.getOrDefault(selectedDate, new ArrayList<>());
+
+        if (tasks.isEmpty()) {
+            JLabel emptyLbl = new JLabel("No habits or tasks yet.");
+            emptyLbl.setForeground(Color.GRAY);
+            emptyLbl.setFont(new Font("Segoe UI", Font.ITALIC, 13));
+            taskListPanel.add(emptyLbl);
+        } else {
+            for (TaskItem task : tasks) {
+                JPanel row = new JPanel(new BorderLayout());
+                row.setBackground(BG_DARK);
+                row.setBorder(new EmptyBorder(6, 8, 6, 8));
+                row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+
+                JCheckBox checkBox = new JCheckBox(task.title, task.completed);
+                checkBox.setBackground(BG_DARK);
+                checkBox.setForeground(task.completed ? Color.GRAY : TEXT_LIGHT);
+                checkBox.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                checkBox.setFocusPainted(false);
+                checkBox.addActionListener(e -> {
+                    task.completed = checkBox.isSelected();
+                    refreshTaskList();
+                });
+
+                JButton delBtn = new JButton("✕");
+                delBtn.setBackground(BG_DARK);
+                delBtn.setForeground(new Color(243, 139, 168));
+                delBtn.setBorderPainted(false);
+                delBtn.setFocusPainted(false);
+                delBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                delBtn.addActionListener(e -> {
+                    tasks.remove(task);
+                    refreshCalendar();
+                    refreshTaskList();
+                });
+
+                row.add(checkBox, BorderLayout.CENTER);
+                row.add(delBtn, BorderLayout.EAST);
+
+                taskListPanel.add(row);
+                taskListPanel.add(Box.createVerticalStrut(6));
+            }
+        }
+
+        taskListPanel.revalidate();
+        taskListPanel.repaint();
+    }
+
+    private void addTask() {
+        String text = taskInput.getText().trim();
+        if (!text.isEmpty()) {
+            tasksByDate.computeIfAbsent(selectedDate, k -> new ArrayList<>()).add(new TaskItem(text));
+            taskInput.setText("");
+            refreshCalendar();
+            refreshTaskList();
         }
     }
 
-    private void styleButton(Button btn) {
-        btn.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 12; -fx-cursor: hand; -fx-font-weight: bold;");
+    private JButton createStyledButton(String text) {
+        JButton btn = new JButton(text);
+        btn.setBackground(ACCENT);
+        btn.setForeground(TEXT_DARK);
+        btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        btn.setFocusPainted(false);
+        btn.setBorderPainted(false);
+        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        return btn;
     }
 
-    private void styleHabitButton(Button btn) {
-        btn.setStyle("-fx-background-color: #ecf0f1; -fx-text-fill: #2c3e50; -fx-background-radius: 6; -fx-padding: 6 10; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;");
-        btn.setMaxWidth(Double.MAX_VALUE);
+    private static class TaskItem {
+        String title;
+        boolean completed = false;
+
+        TaskItem(String title) {
+            this.title = title;
+        }
     }
 
-    // Start GUI
-    public static void main(String[] args)
-    {
-        System.out.println("Launching Calendar Application");
-        launch(args);
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            Calendar app = new Calendar();
+            app.setVisible(true);
+        });
     }
 }
