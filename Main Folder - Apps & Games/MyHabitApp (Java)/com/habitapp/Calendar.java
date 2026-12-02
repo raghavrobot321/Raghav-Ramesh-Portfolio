@@ -199,36 +199,36 @@ public class Calendar extends JFrame
             List<TaskItem> dayTasks = tasksByDate.getOrDefault(date, List.of());
 
             String label = dayTasks.isEmpty() ? String.valueOf(day) : day + " •";
-            JButton dayBtn = new JButton(label);
-            dayBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-            dayBtn.setFocusPainted(false);
-            dayBtn.setBorderPainted(false);
-            dayBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            JButton dayButton = new JButton(label);
+            dayButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            dayButton.setFocusPainted(false);
+            dayButton.setBorderPainted(false);
+            dayButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
             if (date.equals(selectedDate)) 
             {
-                dayBtn.setBackground(SELECTED_BG);
-                dayBtn.setForeground(TEXT_DARK);
+                dayButton.setBackground(SELECTED_BG);
+                dayButton.setForeground(TEXT_DARK);
             } 
             else if (date.equals(today)) 
             {
-                dayBtn.setBackground(TODAY_BG);
-                dayBtn.setForeground(TEXT_LIGHT);
+                dayButton.setBackground(TODAY_BG);
+                dayButton.setForeground(TEXT_LIGHT);
             } 
             else 
             {
-                dayBtn.setBackground(BG_DARK);
-                dayBtn.setForeground(TEXT_LIGHT);
+                dayButton.setBackground(BG_DARK);
+                dayButton.setForeground(TEXT_LIGHT);
             }
 
-            dayBtn.addActionListener(e -> 
+            dayButton.addActionListener(e -> 
             {
                 selectedDate = date;
                 refreshCalendar();
                 refreshTaskList();
             });
 
-            calendarGrid.add(dayBtn);
+            calendarGrid.add(dayButton);
         }
 
         calendarGrid.revalidate();
