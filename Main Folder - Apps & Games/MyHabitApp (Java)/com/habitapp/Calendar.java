@@ -1,6 +1,6 @@
 package com.habitapp;
 
-
+// Import time for live-updating calendar
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -28,6 +28,7 @@ public class Calendar extends JFrame {
     private YearMonth currentMonth;
     private LocalDate selectedDate;
 
+    // UI Parts
     private JLabel monthLabel;
     private JPanel calendarGrid;
     private JLabel selectedDateLabel;
@@ -37,10 +38,13 @@ public class Calendar extends JFrame {
     // Stores tasks/habits per date
     private final Map<LocalDate, List<TaskItem>> tasksByDate = new HashMap<>();
 
-    public Calendar() {
+    public Calendar() 
+    {
+        // Set time
         currentMonth = YearMonth.now();
         selectedDate = LocalDate.now();
 
+        // Main window
         setTitle("Habit & Task Calendar");
         setSize(900, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -54,6 +58,7 @@ public class Calendar extends JFrame {
         add(createCalendarPanel(), BorderLayout.CENTER);
         add(createTaskPanel(), BorderLayout.EAST);
 
+        // Start-up refresh
         refreshCalendar();
         refreshTaskList();
     }
