@@ -146,9 +146,11 @@ public class Calendar extends JFrame
         taskInput.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         taskInput.addActionListener(e -> addTask());
 
+        // Button for adding tasks
         JButton addButton = createStyledButton("Add");
         addButton.addActionListener(e -> addTask());
 
+        // Set addButton and taskInput position
         inputPanel.add(taskInput, BorderLayout.CENTER);
         inputPanel.add(addButton, BorderLayout.EAST);
 
