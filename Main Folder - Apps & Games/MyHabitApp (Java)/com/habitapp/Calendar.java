@@ -87,6 +87,7 @@ public class Calendar extends JFrame
             refreshCalendar();
         });
 
+        // Next month button
         JButton nextButton = createStyledButton(">");
         nextButton.addActionListener(e -> 
         {
@@ -182,6 +183,7 @@ public class Calendar extends JFrame
             calendarGrid.add(label);
         }
 
+        // Make offset for the first day of the month to align correctly in the grid when switching months
         LocalDate firstOfMonth = currentMonth.atDay(1);
         int dayOfWeekOffset = firstOfMonth.getDayOfWeek().getValue() % 7;
 
