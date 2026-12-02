@@ -75,15 +75,15 @@ public class Calendar extends JFrame
         header.setBackground(PANEL_BG);
 
         // Month navigation buttons
-        JButton prevBtn = createStyledButton("<");
-        prevBtn.addActionListener(e -> 
+        JButton previousButton = createStyledButton("<");
+        previousButton.addActionListener(e -> 
         {
             currentMonth = currentMonth.minusMonths(1);
             refreshCalendar();
         });
 
-        JButton nextBtn = createStyledButton(">");
-        nextBtn.addActionListener(e -> 
+        JButton nextButton = createStyledButton(">");
+        nextButton.addActionListener(e -> 
         {
             currentMonth = currentMonth.plusMonths(1);
             refreshCalendar();
@@ -137,11 +137,11 @@ public class Calendar extends JFrame
         taskInput.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         taskInput.addActionListener(e -> addTask());
 
-        JButton addBtn = createStyledButton("Add");
-        addBtn.addActionListener(e -> addTask());
+        JButton addButton = createStyledButton("Add");
+        addButton.addActionListener(e -> addTask());
 
         inputPanel.add(taskInput, BorderLayout.CENTER);
-        inputPanel.add(addBtn, BorderLayout.EAST);
+        inputPanel.add(addButton, BorderLayout.EAST);
 
         panel.add(selectedDateLabel, BorderLayout.NORTH);
         panel.add(scrollPane, BorderLayout.CENTER);
@@ -161,10 +161,10 @@ public class Calendar extends JFrame
 
         for (String day : days) 
         {
-            JLabel lbl = new JLabel(day, SwingConstants.CENTER);
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
-            lbl.setForeground(ACCENT);
-            calendarGrid.add(lbl);
+            JLabel label = new JLabel(day, SwingConstants.CENTER);
+            label.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            label.setForeground(ACCENT);
+            calendarGrid.add(label);
         }
 
         LocalDate firstOfMonth = currentMonth.atDay(1);
@@ -233,10 +233,10 @@ public class Calendar extends JFrame
         // Show message for no tasks
         if (tasks.isEmpty()) 
         {
-            JLabel emptyLbl = new JLabel("No habits or tasks yet.");
-            emptyLbl.setForeground(Color.GRAY);
-            emptyLbl.setFont(new Font("Segoe UI", Font.ITALIC, 13));
-            taskListPanel.add(emptyLbl);
+            JLabel emptyLabel = new JLabel("No habits or tasks yet.");
+            emptyLabel.setForeground(Color.GRAY);
+            emptyLabel.setFont(new Font("Segoe UI", Font.ITALIC, 13));
+            taskListPanel.add(emptyLabel);
         } 
         else 
         {
@@ -261,14 +261,14 @@ public class Calendar extends JFrame
                     refreshTaskList();
                 });
 
-                JButton delBtn = new JButton("✕");
-                delBtn.setBackground(BG_DARK);
-                delBtn.setForeground(new Color(243, 139, 168));
-                delBtn.setBorderPainted(false);
-                delBtn.setFocusPainted(false);
-                delBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                JButton deleteButton = new JButton("✕");
+                deleteButton.setBackground(BG_DARK);
+                deleteButton.setForeground(new Color(243, 139, 168));
+                deleteButton.setBorderPainted(false);
+                deleteButton.setFocusPainted(false);
+                deleteButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-                delBtn.addActionListener(e -> 
+                deleteButton.addActionListener(e -> 
                 {
                     tasks.remove(task);
                     refreshCalendar();
@@ -276,7 +276,7 @@ public class Calendar extends JFrame
                 });
 
                 row.add(checkBox, BorderLayout.CENTER);
-                row.add(delBtn, BorderLayout.EAST);
+                row.add(deleteButton, BorderLayout.EAST);
 
                 taskListPanel.add(row);
                 taskListPanel.add(Box.createVerticalStrut(6));
@@ -326,7 +326,8 @@ public class Calendar extends JFrame
 
     public static void main(String[] args) 
     {
-        SwingUtilities.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> 
+        {
             Calendar app = new Calendar();
             app.setVisible(true);
         });
