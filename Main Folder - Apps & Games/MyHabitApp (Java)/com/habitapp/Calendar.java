@@ -1,6 +1,6 @@
 package com.habitapp;
 
-// Import time for live-updating calendar
+// Imports
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -13,7 +13,9 @@ import java.util.Map;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
-public class Calendar extends JFrame {
+// Connect Calendar to JFrame for 
+public class Calendar extends JFrame 
+{
 
     // Colors for a dark theme
     private static final Color BG_DARK = new Color(30, 30, 46);
@@ -207,7 +209,8 @@ public class Calendar extends JFrame {
                 dayBtn.setForeground(TEXT_LIGHT);
             }
 
-            dayBtn.addActionListener(e -> {
+            dayBtn.addActionListener(e -> 
+            {
                 selectedDate = date;
                 refreshCalendar();
                 refreshTaskList();
