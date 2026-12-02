@@ -1,6 +1,6 @@
 package com.habitapp;
 
-// Set Java Swing
+
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -67,15 +67,17 @@ public class Calendar extends JFrame {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(PANEL_BG);
 
-        // Month navigation butotns
+        // Month navigation buttons
         JButton prevBtn = createStyledButton("<");
-        prevBtn.addActionListener(e -> {
+        prevBtn.addActionListener(e -> 
+        {
             currentMonth = currentMonth.minusMonths(1);
             refreshCalendar();
         });
 
         JButton nextBtn = createStyledButton(">");
-        nextBtn.addActionListener(e -> {
+        nextBtn.addActionListener(e -> 
+        {
             currentMonth = currentMonth.plusMonths(1);
             refreshCalendar();
         });
@@ -101,7 +103,8 @@ public class Calendar extends JFrame {
     }
 
     // Make task Panel on the right side
-    private JPanel createTaskPanel() {
+    private JPanel createTaskPanel() 
+    {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setPreferredSize(new Dimension(300, 0));
         panel.setBackground(PANEL_BG);
@@ -140,14 +143,17 @@ public class Calendar extends JFrame {
         return panel;
     }
 
-    private void refreshCalendar() {
+    private void refreshCalendar() 
+    {
         calendarGrid.removeAll();
 
         String monthName = currentMonth.getMonth().getDisplayName(TextStyle.FULL, Locale.getDefault());
         monthLabel.setText(monthName + " " + currentMonth.getYear());
 
         String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
-        for (String day : days) {
+
+        for (String day : days) 
+        {
             JLabel lbl = new JLabel(day, SwingConstants.CENTER);
             lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
             lbl.setForeground(ACCENT);
@@ -167,6 +173,7 @@ public class Calendar extends JFrame {
         int daysInMonth = currentMonth.lengthOfMonth();
         LocalDate today = LocalDate.now();
 
+        // Loop through each day of the month and create a button for it
         for (int day = 1; day <= daysInMonth; day++) 
         {
             LocalDate date = currentMonth.atDay(day);
@@ -179,13 +186,18 @@ public class Calendar extends JFrame {
             dayBtn.setBorderPainted(false);
             dayBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-            if (date.equals(selectedDate)) {
+            if (date.equals(selectedDate)) 
+            {
                 dayBtn.setBackground(SELECTED_BG);
                 dayBtn.setForeground(TEXT_DARK);
-            } else if (date.equals(today)) {
+            } 
+            else if (date.equals(today)) 
+            {
                 dayBtn.setBackground(TODAY_BG);
                 dayBtn.setForeground(TEXT_LIGHT);
-            } else {
+            } 
+            else 
+            {
                 dayBtn.setBackground(BG_DARK);
                 dayBtn.setForeground(TEXT_LIGHT);
             }
@@ -203,29 +215,39 @@ public class Calendar extends JFrame {
         calendarGrid.repaint();
     }
 
-    private void refreshTaskList() {
+    private void refreshTaskList() 
+    {
         selectedDateLabel.setText("Tasks: " + selectedDate.toString());
         taskListPanel.removeAll();
 
         List<TaskItem> tasks = tasksByDate.getOrDefault(selectedDate, new ArrayList<>());
 
-        if (tasks.isEmpty()) {
+        // Show message for no tasks
+        if (tasks.isEmpty()) 
+        {
             JLabel emptyLbl = new JLabel("No habits or tasks yet.");
             emptyLbl.setForeground(Color.GRAY);
             emptyLbl.setFont(new Font("Segoe UI", Font.ITALIC, 13));
             taskListPanel.add(emptyLbl);
-        } else {
-            for (TaskItem task : tasks) {
+        } 
+        else 
+        {
+            for (TaskItem task : tasks) 
+            {
+                // Create row for each task with its own checkbox and delete button
                 JPanel row = new JPanel(new BorderLayout());
                 row.setBackground(BG_DARK);
                 row.setBorder(new EmptyBorder(6, 8, 6, 8));
                 row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
                 JCheckBox checkBox = new JCheckBox(task.title, task.completed);
+
+                // Style checkbox for theme
                 checkBox.setBackground(BG_DARK);
                 checkBox.setForeground(task.completed ? Color.GRAY : TEXT_LIGHT);
                 checkBox.setFont(new Font("Segoe UI", Font.PLAIN, 14));
                 checkBox.setFocusPainted(false);
+
                 checkBox.addActionListener(e -> {
                     task.completed = checkBox.isSelected();
                     refreshTaskList();
@@ -255,9 +277,12 @@ public class Calendar extends JFrame {
         taskListPanel.repaint();
     }
 
-    private void addTask() {
+    // Refresh calendar when new task added
+    private void addTask() 
+    {
         String text = taskInput.getText().trim();
-        if (!text.isEmpty()) {
+        if (!text.isEmpty()) 
+        {
             tasksByDate.computeIfAbsent(selectedDate, k -> new ArrayList<>()).add(new TaskItem(text));
             taskInput.setText("");
             refreshCalendar();
@@ -265,7 +290,8 @@ public class Calendar extends JFrame {
         }
     }
 
-    private JButton createStyledButton(String text) {
+    private JButton createStyledButton(String text) 
+    {
         JButton btn = new JButton(text);
         btn.setBackground(ACCENT);
         btn.setForeground(TEXT_DARK);
@@ -276,16 +302,19 @@ public class Calendar extends JFrame {
         return btn;
     }
 
-    private static class TaskItem {
+    private static class TaskItem 
+    {
         String title;
         boolean completed = false;
 
-        TaskItem(String title) {
+        TaskItem(String title) 
+        {
             this.title = title;
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) 
+    {
         SwingUtilities.invokeLater(() -> {
             Calendar app = new Calendar();
             app.setVisible(true);
