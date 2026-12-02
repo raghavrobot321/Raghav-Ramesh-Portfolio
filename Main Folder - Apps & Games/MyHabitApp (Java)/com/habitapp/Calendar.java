@@ -43,9 +43,10 @@ public class Calendar extends JFrame
     // Stores tasks/habits per date
     private final Map<LocalDate, List<TaskItem>> tasksByDate = new HashMap<>();
 
+    // Constructor to set up the calendar app
     public Calendar() 
     {
-        // Set time
+        // Set time and date
         currentMonth = YearMonth.now();
         selectedDate = LocalDate.now();
 
@@ -100,9 +101,9 @@ public class Calendar extends JFrame
         monthLabel.setForeground(TEXT_LIGHT);
 
         // Add buttons and label to header
-        header.add(prevBtn, BorderLayout.WEST);
+        header.add(previousButton, BorderLayout.WEST);
         header.add(monthLabel, BorderLayout.CENTER);
-        header.add(nextBtn, BorderLayout.EAST);
+        header.add(nextButton, BorderLayout.EAST);
 
         // Grid for Days of Week + Dates
         calendarGrid = new JPanel(new GridLayout(0, 7, 6, 6));
