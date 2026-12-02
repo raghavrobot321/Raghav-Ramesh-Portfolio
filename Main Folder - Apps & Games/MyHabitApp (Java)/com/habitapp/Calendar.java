@@ -320,6 +320,7 @@ public class Calendar extends JFrame
     private void addTask() 
     {
         String text = taskInput.getText().trim();
+        
         if (!text.isEmpty()) 
         {
             tasksByDate.computeIfAbsent(selectedDate, k -> new ArrayList<>()).add(new TaskItem(text));
