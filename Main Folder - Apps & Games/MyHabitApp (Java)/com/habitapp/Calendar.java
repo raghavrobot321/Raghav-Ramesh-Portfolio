@@ -114,7 +114,8 @@ public class Calendar extends Application
 
         addTaskButton.setOnAction(e -> {
             String text = taskInputField.getText().trim();
-            if (!text.isEmpty()) {
+            if (!text.isEmpty()) 
+            {
                 taskDatabase.computeIfAbsent(selectedDate, k -> new ArrayList<>()).add(text);
                 taskInputField.clear();
                 refreshTaskList();
