@@ -302,14 +302,15 @@ public class Calendar extends JFrame
 
     private JButton createStyledButton(String text) 
     {
-        JButton btn = new JButton(text);
-        btn.setBackground(ACCENT);
-        btn.setForeground(TEXT_DARK);
-        btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        btn.setFocusPainted(false);
-        btn.setBorderPainted(false);
-        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return btn;
+        JButton button = new JButton(text);
+        button.setBackground(ACCENT);
+        button.setForeground(TEXT_DARK);
+        button.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        return button;
     }
 
     private static class TaskItem 
