@@ -203,11 +203,14 @@ public class Calendar extends JFrame
 
             String label = dayTasks.isEmpty() ? String.valueOf(day) : day + " •";
             JButton dayButton = new JButton(label);
+
+            // Style the day buttons
             dayButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
             dayButton.setFocusPainted(false);
             dayButton.setBorderPainted(false);
             dayButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
+            // Change button color according to when it's today, selected, or includes tasks
             if (date.equals(selectedDate)) 
             {
                 dayButton.setBackground(SELECTED_BG);
