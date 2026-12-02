@@ -112,19 +112,23 @@ public class Calendar extends JFrame
     // Make task Panel on the right side
     private JPanel createTaskPanel() 
     {
+        // Main panel for tasks
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setPreferredSize(new Dimension(300, 0));
         panel.setBackground(PANEL_BG);
         panel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
+        // Selected date shown at top
         selectedDateLabel = new JLabel("", SwingConstants.LEFT);
         selectedDateLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
         selectedDateLabel.setForeground(ACCENT);
 
+        // Task list section in middle
         taskListPanel = new JPanel();
         taskListPanel.setLayout(new BoxLayout(taskListPanel, BoxLayout.Y_AXIS));
         taskListPanel.setBackground(PANEL_BG);
 
+        // Scroll ability for task list
         JScrollPane scrollPane = new JScrollPane(taskListPanel);
         scrollPane.setBorder(null);
         scrollPane.getViewport().setBackground(PANEL_BG);
