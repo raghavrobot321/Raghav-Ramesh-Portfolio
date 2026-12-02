@@ -49,17 +49,22 @@ public class Calendar extends JFrame
         currentMonth = YearMonth.now();
         selectedDate = LocalDate.now();
 
-        // Main window
+        // Set up the main window
         setTitle("Habit & Task Calendar");
         setSize(900, 600);
+
+        // Optimization for window to close and center on screen
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+
+        // Set layout and color
         getContentPane().setBackground(BG_DARK);
         setLayout(new BorderLayout(15, 15));
 
         // Add padding around the whole window for a clean look
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(15, 15, 15, 15));
 
+        // Add panels
         add(createCalendarPanel(), BorderLayout.CENTER);
         add(createTaskPanel(), BorderLayout.EAST);
 
@@ -261,6 +266,7 @@ public class Calendar extends JFrame
         } 
         else 
         {
+            // Iterate through tasks for adding UI elements to each
             for (TaskItem task : tasks) 
             {
                 // Create row for each task with its own checkbox and delete button
