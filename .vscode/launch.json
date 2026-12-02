@@ -1,7 +1,4 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
         {
@@ -9,12 +6,15 @@
             "name": "Calendar",
             "request": "launch",
             "mainClass": "com.habitapp.Calendar",
-            "projectName": "Raghav-Ramesh-Portfolio_9c9293fe"
+            "projectName": "Raghav-Ramesh-Portfolio_4788ee4e"
         },
         {
-            "type": "jdk",
+            "type": "java",
+            "name": "Run Habit Calendar",
             "request": "launch",
-            "name": "Launch Java App"
+            "mainClass": "com.habitapp.Calendar",
+            "projectName": "Raghav-Ramesh-Portfolio_9c9293fe",
+            "vmArgs": "--module-path \"C:/Users/rames/Downloads/javafx sdk/openjfx-27.0.1.1_windows-x64_bin-sdk/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml"
         }
     ]
 }

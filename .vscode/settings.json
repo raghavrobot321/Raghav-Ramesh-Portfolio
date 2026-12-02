@@ -15,5 +15,14 @@
     "workbench.statusBar.visible": true,
     "editor.bracketPairColorization.enabled": true,
     "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
-    "editor.guides.bracketPairs": true
+    "editor.guides.bracketPairs": true,
+
+    {
+    "java.project.sourcePaths": [
+        "Main Folder - Apps & Games/MyHabitApp (Java)"
+    ],
+    "java.project.referencedLibraries": [
+        "C:/Users/rames/Downloads/javafx sdk/openjfx-27.0.1.1_windows-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/**/*.jar"
+    ]
+}
 }
