@@ -57,7 +57,7 @@ public class Calendar extends JFrame
         getContentPane().setBackground(BG_DARK);
         setLayout(new BorderLayout(15, 15));
 
-        // Add padding around the whole window
+        // Add padding around the whole window for a clean look
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(15, 15, 15, 15));
 
         add(createCalendarPanel(), BorderLayout.CENTER);
@@ -312,6 +312,7 @@ public class Calendar extends JFrame
         }
     }
 
+    // Make buttons styled for the dark theme
     private JButton createStyledButton(String text) 
     {
         JButton button = new JButton(text);
@@ -325,6 +326,7 @@ public class Calendar extends JFrame
         return button;
     }
 
+    // Each task item with title and completion status
     private static class TaskItem 
     {
         String title;
@@ -336,6 +338,7 @@ public class Calendar extends JFrame
         }
     }
 
+    // Start up calendar app
     public static void main(String[] args) 
     {
         SwingUtilities.invokeLater(() -> 
