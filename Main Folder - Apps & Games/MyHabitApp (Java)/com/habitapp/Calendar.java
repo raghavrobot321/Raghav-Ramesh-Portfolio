@@ -267,7 +267,9 @@ public class Calendar extends JFrame
                 delBtn.setBorderPainted(false);
                 delBtn.setFocusPainted(false);
                 delBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                delBtn.addActionListener(e -> {
+
+                delBtn.addActionListener(e -> 
+                {
                     tasks.remove(task);
                     refreshCalendar();
                     refreshTaskList();
