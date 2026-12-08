@@ -28,10 +28,10 @@ game.init()
 game.mixer.init()
 
 # Audio Files
-bg_music = r"Files\music.mp3"
-correct_sound = game.mixer.Sound("Files\correct.wav")
-wrong_sound = game.mixer.Sound("Files\wrong.wav")
-skip_sound = game.mixer.Sound("Files\skip.wav")
+bg_music = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\music.mp3")
+correct_sound = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\correct.wav")
+wrong_sound = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\wrong.wav")
+skip_sound = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\skip.wav")
 
 # Music
 game.mixer.music.load(bg_music)
