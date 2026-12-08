@@ -24,6 +24,8 @@ countries = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project
 
 comp_sci_objects = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\compsciObjects.txt"
 
+food = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\food.txt"
+
 # -----Game Initialization-----
 
 # Game Start
@@ -185,12 +187,16 @@ with (open(restaurants, "r") as file):
     restaurant_list = [line.upper() for line in file.read().splitlines()]
 rand.shuffle(restaurant_list)
 
+with (open(food, "r") as file):
+    food_list = [line.upper() for line in file.read().splitlines()]
+
 # Set lists
 categories = {
     "Animals": animal_list,
     "Countries": countries_list,
     "Computer Science": compSci_list,
-    "Restaurants or Fast Foods": restaurant_list
+    "Restaurants or Fast Foods": restaurant_list,
+    "Food": food_list
 }
 
 # -----Gameplay Variables-----
