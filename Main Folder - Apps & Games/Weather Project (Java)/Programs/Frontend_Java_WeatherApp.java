@@ -1,4 +1,4 @@
-package Files;// Frontend Java Script for Weather App
+// Frontend Java Script for Weather App
 // Raghav Ramesh
 
 
