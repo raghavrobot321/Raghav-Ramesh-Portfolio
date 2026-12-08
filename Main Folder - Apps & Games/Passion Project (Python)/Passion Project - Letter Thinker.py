@@ -13,11 +13,16 @@ import pygame as game
 import sys as system
 
 # Text Files
-letters = r"Letter Thinker Files\letters.txt"
-animals = r"Letter Thinker Files\animals.txt"
-restaurants = r"Letter Thinker Files\restauraunts.txt"
-countries = r"Letter Thinker Files\countries.txt"
-comp_sci_objects = r"Letter Thinker Files\compsciObjects.txt"
+
+letters = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\letters.txt"
+
+animals = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\animals.txt"
+
+restaurants = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\restaurants.txt"
+
+countries = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\countries.txt"
+
+comp_sci_objects = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Text Files\compsciObjects.txt"
 
 # -----Game Initialization-----
 
@@ -28,7 +33,7 @@ game.init()
 game.mixer.init()
 
 # Audio Files
-bg_music = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\music.mp3")
+bg_music = r"Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\music.mp3"
 correct_sound = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\correct.wav")
 wrong_sound = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\wrong.wav")
 skip_sound = game.mixer.Sound("Raghav-Ramesh-Portfolio\Main Folder - Apps & Games\Passion Project (Python)\Important Files\Audio Files\skip.wav")
