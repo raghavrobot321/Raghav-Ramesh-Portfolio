@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.prefs.Preferences;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
@@ -156,9 +157,30 @@ public class Calendar extends JFrame
 
     };
 
-    // Check current theme cycle index
+    // Preference key for storing the selected theme index
+    private static final String PREF_THEME_INDEX = "theme_index";
     private int currentThemeIndex = 0;
 
+    // Load the saved theme index from preferences
+    private int loadThemeIndex() 
+    {
+        Preferences prefs = Preferences.userNodeForPackage(Calendar.class);
+        int savedIndex = prefs.getInt(PREF_THEME_INDEX, 0);
+
+        if (savedIndex < 0 || savedIndex >= THEMES.length) 
+        {
+            return 0;
+        }
+        return savedIndex;
+    }
+
+    // Save the selected theme index to preferences
+    private void saveThemeIndex(int index) 
+    {
+        Preferences prefs = Preferences.userNodeForPackage(Calendar.class);
+        prefs.putInt(PREF_THEME_INDEX, index);
+    }
+    
     // Set Time and Date
     private YearMonth currentMonth;
     private LocalDate selectedDate;
@@ -204,6 +226,8 @@ public class Calendar extends JFrame
         add(createCalendarPanel(), BorderLayout.CENTER);
         add(createTaskPanel(), BorderLayout.EAST);
 
+
+        currentThemeIndex = loadThemeIndex();
         applyTheme(THEMES[currentThemeIndex]);
     }
 
@@ -243,9 +267,11 @@ public class Calendar extends JFrame
 
         // Theme Button Setup
         themeButton = createStyledButton("Theme: " + THEMES[currentThemeIndex].name());
+
         themeButton.addActionListener(e -> 
         {
             currentThemeIndex = (currentThemeIndex + 1) % THEMES.length;
+            saveThemeIndex(currentThemeIndex);
             applyTheme(THEMES[currentThemeIndex]);
         });
 
