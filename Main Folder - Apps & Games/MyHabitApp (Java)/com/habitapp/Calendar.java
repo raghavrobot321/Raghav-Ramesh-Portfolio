@@ -256,6 +256,7 @@ public class Calendar extends JFrame
         return taskPanel;
     }
 
+    // Function to apply selected theme
     private void applyTheme(Theme theme) 
     {
         bgDark = theme.bgDark();
@@ -306,6 +307,7 @@ public class Calendar extends JFrame
         repaint();
     }
 
+    // Function to refresh calendar when date or month changes
     private void refreshCalendar() 
     {
         calendarGrid.removeAll();
@@ -361,6 +363,7 @@ public class Calendar extends JFrame
                 dayButton.setForeground(textLight);
             }
 
+            // Detect clicks on a day
             dayButton.addActionListener(e -> 
             {
                 selectedDate = date;
@@ -441,6 +444,7 @@ public class Calendar extends JFrame
         taskListPanel.repaint();
     }
 
+    // Function to add a new task within a date
     private void addTask() 
     {
         String text = taskInput.getText().trim();
