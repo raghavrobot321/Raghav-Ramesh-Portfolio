@@ -346,6 +346,7 @@ public class Calendar extends JFrame
         getContentPane().setBackground(bgDark);
         ((JPanel) getContentPane()).setBackground(bgDark);
 
+        // Make sure panels are not null before applying theme
         if (calendarPanel != null) 
         {
             calendarPanel.setBackground(panelBg);
@@ -363,6 +364,7 @@ public class Calendar extends JFrame
             inputPanel.setBackground(panelBg);
         }
 
+        // Iterate through buttons to apply colors
         for (JButton button : List.of(prevButton, nextButton, addButton, themeButton)) 
         {
             if (button != null) 
@@ -377,6 +379,7 @@ public class Calendar extends JFrame
             themeButton.setText("Theme: " + theme.name());
         }
 
+        // Update calendar after setting colors
         refreshCalendar();
         refreshTaskList();
         revalidate();
@@ -402,6 +405,7 @@ public class Calendar extends JFrame
             calendarGrid.add(lbl);
         }
 
+        // Calculate the offset for the first day of the month
         LocalDate firstOfMonth = currentMonth.atDay(1);
         int dayOfWeekOffset = firstOfMonth.getDayOfWeek().getValue() % 7;
 
@@ -413,6 +417,7 @@ public class Calendar extends JFrame
         int daysInMonth = currentMonth.lengthOfMonth();
         LocalDate today = LocalDate.now();
 
+        // Iterate through each day of the month and create buttons for them
         for (int day = 1; day <= daysInMonth; day++) 
         {
             LocalDate date = currentMonth.atDay(day);
@@ -425,6 +430,7 @@ public class Calendar extends JFrame
             dayButton.setBorderPainted(false);
             dayButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
+            // Make colors and style for day buttons
             if (date.equals(selectedDate)) 
             {
                 dayButton.setBackground(selectedBg);
@@ -456,6 +462,7 @@ public class Calendar extends JFrame
         calendarGrid.repaint();
     }
 
+    // Function to refresh the task list when a date is selected or tasks are added/removed
     private void refreshTaskList() 
     {
         selectedDateLabel.setText("Tasks: " + selectedDate.toString());
