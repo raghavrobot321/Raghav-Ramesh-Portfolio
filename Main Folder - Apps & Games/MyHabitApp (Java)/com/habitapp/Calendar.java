@@ -391,7 +391,7 @@ public class Calendar extends JFrame
         String monthName = currentMonth.getMonth().getDisplayName(TextStyle.FULL, Locale.getDefault());
         monthLabel.setText(monthName + " " + currentMonth.getYear());
 
-        String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+        String[] days = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
         for (String day : days) 
         {
             JLabel lbl = new JLabel(day, SwingConstants.CENTER);
