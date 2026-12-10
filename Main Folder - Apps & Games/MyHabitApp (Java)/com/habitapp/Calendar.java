@@ -397,7 +397,7 @@ public class Calendar extends JFrame
         for (String day : days) 
         {
             JLabel lbl = new JLabel(day, SwingConstants.CENTER);
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            lbl.setFont(new Font("Segoe UI", Font.BOLD, 17));
             lbl.setForeground(accent);
             calendarGrid.add(lbl);
         }
@@ -420,7 +420,7 @@ public class Calendar extends JFrame
 
             String label = dayTasks.isEmpty() ? String.valueOf(day) : day + " •";
             JButton dayButton = new JButton(label);
-            dayButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            dayButton.setFont(new Font("Segoe UI", Font.BOLD, 17));
             dayButton.setFocusPainted(false);
             dayButton.setBorderPainted(false);
             dayButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
