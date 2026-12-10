@@ -181,7 +181,8 @@ public class Calendar extends JFrame
         prefs.putInt(PREF_THEME_INDEX, index);
     }
     
-    // Set Time and Date
+// Variables
+    // Time and Date
     private YearMonth currentMonth;
     private LocalDate selectedDate;
 
@@ -211,9 +212,11 @@ public class Calendar extends JFrame
     // Constructor to set up the calendar app
     public Calendar() 
     {
+        // Set up time and date
         currentMonth = YearMonth.now();
         selectedDate = LocalDate.now();
 
+        // JFrame settings
         setTitle("Habit & Task Calendar");
         setSize(900, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -223,10 +226,11 @@ public class Calendar extends JFrame
         // Add padding around the whole window
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(15, 15, 15, 15));
 
+        // Add panels within JFrame
         add(createCalendarPanel(), BorderLayout.CENTER);
         add(createTaskPanel(), BorderLayout.EAST);
 
-
+        // Set up theme
         currentThemeIndex = loadThemeIndex();
         applyTheme(THEMES[currentThemeIndex]);
     }
@@ -479,13 +483,16 @@ public class Calendar extends JFrame
         } 
         else 
         {
+            // Iterate through each task and create a row for it
             for (TaskItem task : tasks) 
             {
+                // Create a row panel
                 JPanel row = new JPanel(new BorderLayout());
                 row.setBackground(bgDark);
                 row.setBorder(new EmptyBorder(6, 8, 6, 8));
                 row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
+                // Create checkbox for marking completed tasks
                 JCheckBox checkBox = new JCheckBox(task.title, task.completed);
                 checkBox.setBackground(bgDark);
                 checkBox.setForeground(task.completed ? Color.GRAY : textLight);
@@ -517,9 +524,11 @@ public class Calendar extends JFrame
                     refreshTaskList();
                 });
 
+                // Add checkbox and delete button to the row
                 row.add(checkBox, BorderLayout.CENTER);
                 row.add(deleteButton, BorderLayout.EAST);
 
+                // Add the row to the task list panel
                 taskListPanel.add(row);
                 taskListPanel.add(Box.createVerticalStrut(6));
             }
