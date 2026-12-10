@@ -456,6 +456,7 @@ public class Calendar extends JFrame
         }
     }
 
+    // Function for creating styled buttons
     private JButton createStyledButton(String text) 
     {
         JButton button = new JButton(text);
@@ -468,6 +469,7 @@ public class Calendar extends JFrame
         return button;
     }
 
+    // Constructor for TaskItem
     private static class TaskItem 
     {
         String title;
@@ -479,6 +481,7 @@ public class Calendar extends JFrame
         }
     }
 
+    // Start app
     public static void main(String[] args) 
     {
         SwingUtilities.invokeLater(() -> 
