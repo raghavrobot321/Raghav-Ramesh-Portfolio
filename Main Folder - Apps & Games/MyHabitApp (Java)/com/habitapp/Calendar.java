@@ -112,7 +112,48 @@ public class Calendar extends JFrame
             new Color(43, 97, 72),
             new Color(134, 239, 172),
             new Color(220, 252, 231),
-            new Color(16, 36, 27))
+            new Color(16, 36, 27)),
+
+        // Orange Mode
+        new Theme("Orange",
+        new Color(45, 24, 12),
+        new Color(68, 36, 18),
+        new Color(251, 146, 60),
+        new Color(120, 62, 24),
+        new Color(253, 186, 116),
+        new Color(255, 237, 213),
+        new Color(45, 24, 12)),
+    
+        // Pink Mode
+        new Theme("Pink",
+            new Color(45, 16, 32),
+            new Color(68, 25, 49),
+            new Color(244, 114, 182),
+            new Color(122, 42, 86),
+            new Color(249, 168, 212),
+            new Color(252, 231, 243),
+            new Color(45, 16, 32)),
+
+        // Black Mode
+        new Theme("Black",
+            new Color(10, 10, 10),
+            new Color(20, 20, 20),
+            new Color(210, 210, 210),
+            new Color(55, 55, 55),
+            new Color(240, 240, 240),
+            new Color(245, 245, 245),
+            new Color(10, 10, 10)),
+
+        // Gold Mode
+        new Theme("Gold",
+            new Color(42, 34, 12),
+            new Color(62, 50, 18),
+            new Color(250, 204, 21),
+            new Color(115, 92, 28),
+            new Color(253, 224, 71),
+            new Color(254, 249, 195),
+            new Color(42, 34, 12))
+
     };
 
     // Check current theme cycle index
