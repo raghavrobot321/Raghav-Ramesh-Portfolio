@@ -388,9 +388,11 @@ public class Calendar extends JFrame
     {
         calendarGrid.removeAll();
 
+        // Set month label to current month and year
         String monthName = currentMonth.getMonth().getDisplayName(TextStyle.FULL, Locale.getDefault());
         monthLabel.setText(monthName + " " + currentMonth.getYear());
 
+        // Iterate through days of the week and add labels for each
         String[] days = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
         for (String day : days) 
         {
