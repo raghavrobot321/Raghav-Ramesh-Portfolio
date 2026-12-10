@@ -19,25 +19,126 @@ import javax.swing.border.EmptyBorder;
 // Connect Calendar to JFrame
 public class Calendar extends JFrame 
 {
-    // Colors setting a dark theme
-    private static final Color BG_DARK = new Color(30, 30, 46);
-    private static final Color PANEL_BG = new Color(40, 42, 58);
-    private static final Color ACCENT = new Color(137, 180, 250);
-    private static final Color TODAY_BG = new Color(88, 91, 112);
-    private static final Color SELECTED_BG = new Color(116, 199, 236);
-    private static final Color TEXT_LIGHT = new Color(205, 214, 244);
-    private static final Color TEXT_DARK = new Color(30, 30, 46);
+    // Theme Colors Setting
+    private Color bgDark;
+    private Color panelBg;
+    private Color accent;
+    private Color todayBg;
+    private Color selectedBg;
+    private Color textLight;
+    private Color textDark;
+
+    private record Theme(
+        String name,
+        Color bgDark,
+        Color panelBg,
+        Color accent,
+        Color todayBg,
+        Color selectedBg,
+        Color textLight,
+        Color textDark
+    ) {}
+
+    private static final Theme[] THEMES = {
+
+        // Dark Mode
+        new Theme("Dark",
+            new Color(30, 30, 46),
+            new Color(40, 42, 58),
+            new Color(137, 180, 250),
+            new Color(88, 91, 112),
+            new Color(116, 199, 236),
+            new Color(205, 214, 244),
+            new Color(30, 30, 46)),
+
+        // Light Mode
+        new Theme("Light",
+            new Color(239, 241, 245),
+            new Color(255, 255, 255),
+            new Color(30, 102, 245),
+            new Color(204, 208, 218),
+            new Color(114, 135, 253),
+            new Color(44, 48, 68),
+            new Color(255, 255, 255)),
+
+        // Grayscale Mode
+        new Theme("Grayscale",
+            new Color(34, 34, 34),
+            new Color(54, 54, 54),
+            new Color(190, 190, 190),
+            new Color(95, 95, 95),
+            new Color(225, 225, 225),
+            new Color(235, 235, 235),
+            new Color(25, 25, 25)),
+
+        // Purple Mode
+        new Theme("Purple",
+            new Color(29, 20, 43),
+            new Color(45, 31, 66),
+            new Color(186, 130, 255),
+            new Color(86, 58, 128),
+            new Color(213, 174, 255),
+            new Color(238, 226, 255),
+            new Color(29, 20, 43)),
+
+        // Blue Mode
+        new Theme("Blue",
+            new Color(15, 28, 46),
+            new Color(24, 45, 74),
+            new Color(96, 165, 250),
+            new Color(42, 77, 125),
+            new Color(147, 197, 253),
+            new Color(219, 234, 254),
+            new Color(15, 28, 46)),
+
+        // Red Mode
+        new Theme("Red",
+            new Color(43, 18, 22),
+            new Color(66, 27, 33),
+            new Color(248, 113, 113),
+            new Color(122, 46, 56),
+            new Color(252, 165, 165),
+            new Color(254, 226, 226),
+            new Color(43, 18, 22)),
+
+        // Green Mode
+        new Theme("Green",
+            new Color(16, 36, 27),
+            new Color(25, 56, 42),
+            new Color(74, 222, 128),
+            new Color(43, 97, 72),
+            new Color(134, 239, 172),
+            new Color(220, 252, 231),
+            new Color(16, 36, 27))
+    };
+
+    // Create variables for theme colors
+    private int currentThemeIndex = 0;
+    private JButton themeButton;
 
     // Set Time and Date
     private YearMonth currentMonth;
     private LocalDate selectedDate;
 
-    // UI Parts
-    private JLabel monthLabel;
-    private JPanel calendarGrid;
-    private JLabel selectedDateLabel;
+    // Panels
+    private JPanel calendarPanel;
+    private JPanel headerPanel;
+    private JPanel taskPanel;
     private JPanel taskListPanel;
+    private JPanel inputPanel;
+    private JPanel calendarGrid;
+
+    // Labels and Text
+    private JLabel monthLabel;
+    private JLabel selectedDateLabel;
+    private JScrollPane scrollPane;
     private JTextField taskInput;
+
+    // Buttons
+    private JButton prevButton;
+    private JButton nextButton;
+    private JButton addButton;
+    private JButton themeButton;
 
     // Stores tasks/habits per date
     private final Map<LocalDate, List<TaskItem>> tasksByDate = new HashMap<>();
