@@ -19,7 +19,7 @@ import javax.swing.border.EmptyBorder;
 // Connect Calendar to JFrame
 public class Calendar extends JFrame 
 {
-    // Theme Colors Setting
+    // Colors
     private Color bgDark;
     private Color panelBg;
     private Color accent;
@@ -28,6 +28,7 @@ public class Calendar extends JFrame
     private Color textLight;
     private Color textDark;
 
+    // Colors within Themes
     private record Theme(
         String name,
         Color bgDark,
@@ -39,6 +40,7 @@ public class Calendar extends JFrame
         Color textDark
     ) {}
 
+    // Set theme presets
     private static final Theme[] THEMES = {
 
         // Dark Mode
