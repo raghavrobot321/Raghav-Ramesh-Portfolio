@@ -112,7 +112,7 @@ public class Calendar extends JFrame
             new Color(16, 36, 27))
     };
 
-    // Create variables for theme colors
+    // Check current theme cycle index
     private int currentThemeIndex = 0;
 
     // Set Time and Date
