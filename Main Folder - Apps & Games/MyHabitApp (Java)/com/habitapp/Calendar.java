@@ -41,7 +41,8 @@ public class Calendar extends JFrame
     ) {}
 
     // Set theme presets
-    private static final Theme[] THEMES = {
+    private static final Theme[] THEMES = 
+    {
 
         // Dark Mode
         new Theme("Dark",
@@ -142,7 +143,7 @@ public class Calendar extends JFrame
     private JButton themeButton;
 
     // Stores tasks/habits per date
-    private final Map<LocalDate, List<TaskItem>> tasksByDate = new HashMap<>();
+    private final Map <LocalDate, List<TaskItem>> tasksByDate = new HashMap<>();
 
     // Constructor to set up the calendar app
     public Calendar() 
@@ -183,6 +184,7 @@ public class Calendar extends JFrame
             refreshCalendar();
         });
 
+        // Next Button
         nextButton = createStyledButton(">");
         nextButton.addActionListener(e -> 
         {
@@ -190,12 +192,15 @@ public class Calendar extends JFrame
             refreshCalendar();
         });
 
+        // Navigation Buttons
         navButtons.add(prevButton);
         navButtons.add(nextButton);
 
+        // Month Label Styling
         monthLabel = new JLabel("", SwingConstants.CENTER);
         monthLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
+        // Theme Button Setup
         themeButton = createStyledButton("Theme: " + THEMES[currentThemeIndex].name());
         themeButton.addActionListener(e -> 
         {
@@ -203,6 +208,7 @@ public class Calendar extends JFrame
             applyTheme(THEMES[currentThemeIndex]);
         });
 
+        // Header Panel Layout
         headerPanel.add(navButtons, BorderLayout.WEST);
         headerPanel.add(monthLabel, BorderLayout.CENTER);
         headerPanel.add(themeButton, BorderLayout.EAST);
