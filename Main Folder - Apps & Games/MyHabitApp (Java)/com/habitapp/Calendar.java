@@ -288,34 +288,43 @@ public class Calendar extends JFrame
         return calendarPanel;
     }
 
+    // Task Panel Creation
     private JPanel createTaskPanel() 
     {
+        // Task Panel Setup
         taskPanel = new JPanel(new BorderLayout(10, 10));
         taskPanel.setPreferredSize(new Dimension(300, 0));
         taskPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
+        // Selected Date Label Setup
         selectedDateLabel = new JLabel("", SwingConstants.LEFT);
         selectedDateLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
 
+        // Task List Panel Setup
         taskListPanel = new JPanel();
         taskListPanel.setLayout(new BoxLayout(taskListPanel, BoxLayout.Y_AXIS));
 
+        // Scroll Pane Setup for Task List
         scrollPane = new JScrollPane(taskListPanel);
         scrollPane.setBorder(null);
 
         // Input area at the bottom
         inputPanel = new JPanel(new BorderLayout(5, 5));
 
+        // Task Input Field Setup
         taskInput = new JTextField();
         taskInput.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         taskInput.addActionListener(e -> addTask());
 
+        // Add Button Setup
         addButton = createStyledButton("Add");
         addButton.addActionListener(e -> addTask());
 
+        // Input Panel Layout
         inputPanel.add(taskInput, BorderLayout.CENTER);
         inputPanel.add(addButton, BorderLayout.EAST);
 
+        // Task Panel Layout
         taskPanel.add(selectedDateLabel, BorderLayout.NORTH);
         taskPanel.add(scrollPane, BorderLayout.CENTER);
         taskPanel.add(inputPanel, BorderLayout.SOUTH);
