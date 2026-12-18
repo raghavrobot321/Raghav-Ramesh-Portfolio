@@ -427,8 +427,11 @@ public class Calendar extends JFrame
             LocalDate date = currentMonth.atDay(day);
             List<TaskItem> dayTasks = tasksByDate.getOrDefault(date, List.of());
 
+            // Create label and button for each day
             String label = dayTasks.isEmpty() ? String.valueOf(day) : day + " •";
             JButton dayButton = new JButton(label);
+
+            // Styling
             dayButton.setFont(new Font("Segoe UI", Font.BOLD, 17));
             dayButton.setFocusPainted(false);
             dayButton.setBorderPainted(false);
@@ -563,7 +566,7 @@ public class Calendar extends JFrame
         return button;
     }
 
-    // Constructor for TaskItem
+    // Constructor for Task
     private static class TaskItem 
     {
         String title;
