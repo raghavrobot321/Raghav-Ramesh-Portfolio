@@ -3,19 +3,27 @@
 
 package com.habitapp;
 
-// Imports
+// Swing & UI Imports
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
+
+// Time/Date Imports
 import java.time.LocalDate;
 import java.time.YearMonth;
+
 import java.time.format.TextStyle;
+
+// Listing and Data Structure Imports
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+
+// Preferences Imports
 import java.util.prefs.Preferences;
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
+
 
 // Connect Calendar to JFrame
 public class Calendar extends JFrame 
